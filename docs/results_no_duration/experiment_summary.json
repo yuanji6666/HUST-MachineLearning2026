@@ -1,0 +1,75 @@
+{
+  "data_path": "dataset/bank-additional/bank-additional-full.csv",
+  "num_samples": 41188,
+  "num_features": 19,
+  "target_positive_rate": 0.11265417111780131,
+  "numeric_features": [
+    "age",
+    "campaign",
+    "pdays",
+    "previous",
+    "emp.var.rate",
+    "cons.price.idx",
+    "cons.conf.idx",
+    "euribor3m",
+    "nr.employed"
+  ],
+  "categorical_features": [
+    "job",
+    "marital",
+    "education",
+    "default",
+    "housing",
+    "loan",
+    "contact",
+    "month",
+    "day_of_week",
+    "poutcome"
+  ],
+  "train_size": 32950,
+  "test_size": 8238,
+  "best_model": "random_forest",
+  "best_model_path": "docs/results_no_duration/best_model.joblib",
+  "tuning_enabled": true,
+  "drop_duration": true,
+  "tuning_logs": {
+    "logistic_regression": {
+      "best_params": {
+        "model__C": 0.3
+      },
+      "best_cv_f1": 0.4465636402007429
+    },
+    "decision_tree": {
+      "best_params": {
+        "model__min_samples_split": 10,
+        "model__min_samples_leaf": 10,
+        "model__max_depth": 4,
+        "model__criterion": "entropy"
+      },
+      "best_cv_f1": 0.45676579520559074
+    },
+    "random_forest": {
+      "best_params": {
+        "model__n_estimators": 500,
+        "model__min_samples_split": 5,
+        "model__min_samples_leaf": 4,
+        "model__max_features": "sqrt",
+        "model__max_depth": 18
+      },
+      "best_cv_f1": 0.49655770112432746
+    },
+    "xgboost": {
+      "best_params": {
+        "model__subsample": 1.0,
+        "model__scale_pos_weight": 7.876616379310345,
+        "model__reg_lambda": 1.0,
+        "model__n_estimators": 300,
+        "model__min_child_weight": 1,
+        "model__max_depth": 6,
+        "model__learning_rate": 0.05,
+        "model__colsample_bytree": 1.0
+      },
+      "best_cv_f1": 0.46803658935897835
+    }
+  }
+}
